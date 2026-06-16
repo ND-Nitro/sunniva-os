@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sunniva OS</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Stream Assistant</p>
+          <h1>Sunniva OS</h1>
+          <p class="Subtitle">
+            Your personal Sunniva for stream, OBS and commands.
+          </p>
+        </div>
+        <div class="status-card">
+          <span class="status-dot"></span>
+          <div>
+            <p>Status</p>
+            <strong>Sunniva Online</strong>
+          </div>
+        </div>
+      </header>
+      <main class="Dashboard">
+        <section class="Control-panel">
+          <div class="section-heading">
+            <p>controls</p>
+            <h2>Stream Deck</h2>
+          </div>
+          <div class="command-grid" id="commandGrid"></div>
+        </section>
+        <aside class="side-panel">
+          <section class="system-card">
+            <p class="card-label">System</p>
+            <h2>Sunniva Mode</h2>
+            <div class="system-row">
+              <span>OBS</span>
+              <strong id="obsStatus">Not connected</strong>
+            </div>
+            <div class="system-row">
+              <span>Voice</span>
+              <strong id="voiceStatus">Idle</strong>
+            </div>
+            <button class="voice-btn" id="voiceBtn">Start Voice Command</button>
+          </section>
+          <section class="log-card">
+            <div class="section-heading small">
+              <p>Activity</p>
+              <h2>Command Log</h2>
+            </div>
+            <div class="log-list" id="logList"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

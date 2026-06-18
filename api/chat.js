@@ -1,21 +1,31 @@
 import OpenAI from "openai";
 
-const client = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
-
 export default async function handler(request, response) {
+  response.setHeader("Content-Type", "application/json");
+
   if (request.method !== "POST") {
     return response.status(405).json({ error: "Method not allowed" });
   }
 
+  const apiKey = process.env.OPENAI_API_KEY;
+
+  if (!apiKey) {
+    return response.status(500).json({
+      error: "Missing OPENAI_API_KEY in Vercel environment variables",
+    });
+  }
+
   try {
+    const client = new OpenAI({
+      apiKey,
+    });
+
     const body =
       typeof request.body === "string"
         ? JSON.parse(request.body)
         : request.body;
 
-    const message = body?.message;
+    const message = body?.message?.trim();
 
     if (!message || typeof message !== "string") {
       return response.status(400).json({ error: "Message is required" });
@@ -33,13 +43,13 @@ export default async function handler(request, response) {
     });
 
     return response.status(200).json({
-      reply: aiResponse.output_text,
+      reply: aiResponse.output_text || "Sunniva did not return any text.",
     });
   } catch (error) {
-    console.error(error);
+    console.error("Sunniva AI error:", error);
 
     return response.status(500).json({
-      error: "AI request failed",
+      error: error.message || "AI request failed",
     });
   }
 }

@@ -27,7 +27,15 @@ async function askSunniva(message) {
     body: JSON.stringify({ message }),
   });
 
-  const data = await response.json();
+  const text = await response.text();
+
+  let data;
+
+  try {
+    data = JSON.parse(text);
+  } catch {
+    throw new Error(`Server returned invalid JSON: ${text.slice(0, 120)}`);
+  }
 
   if (!response.ok) {
     throw new Error(data.error || "Sunniva could not answer right now.");

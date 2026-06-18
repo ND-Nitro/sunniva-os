@@ -4,17 +4,20 @@ import { commands } from "./data/commands.js";
 import { initLogger, addLog } from "./features/logger.js";
 import { playSound } from "./features/soundboard.js";
 import { fakeObsAction } from "./features/obs.js";
-import { initVoiceButton } from "./features/voice.js";
+import { initVoiceControls } from "./features/voice.js";
 
 const commandGrid = document.querySelector("#commandGrid");
 const logList = document.querySelector("#logList");
 const voiceBtn = document.querySelector("#voiceBtn");
+const voiceToggle = document.querySelector("#voiceToggle");
 const voiceStatus = document.querySelector("#voiceStatus");
 const obsStatus = document.querySelector("#obsStatus");
 
 function createCommandButton(command) {
   const button = document.createElement("button");
+  button.type = "button";
   button.classList.add("command-card");
+  button.setAttribute("aria-label", command.label);
 
   button.innerHTML = `
     <span class="command-icon">${command.icon}</span>
@@ -50,7 +53,13 @@ function renderCommands() {
 function initApp() {
   initLogger(logList);
   renderCommands();
-  initVoiceButton(voiceBtn, voiceStatus);
+
+  initVoiceControls({
+    voiceBtn,
+    voiceToggle,
+    voiceStatus,
+    addLog,
+  });
 
   obsStatus.textContent = "Demo mode";
 

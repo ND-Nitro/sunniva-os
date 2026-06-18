@@ -1,11 +1,11 @@
 import OpenAI from "openai";
 
-const client = new OPenAI({
+const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
 
 export default async function handler(request, response) {
-  if (request.method === "POST") {
+  if (request.method !== "POST") {
     return response.status(405).json({ error: "Method not allowed" });
   }
 
@@ -21,14 +21,14 @@ export default async function handler(request, response) {
       return response.status(400).json({ error: "Message is required" });
     }
 
-    const aiResponse = await client.chat.completions.create({
-      model: "gpt-5.5",
+    const aiResponse = await client.responses.create({
+      model: "gpt-5.2",
       instructions: `
-            You are sunniva OS, Steffen's personal stream assistant.
-            You help with OBS, streaming, commands, coding, planning and dashbord control.
-            Answer short, friendly and practical.
-            You are allowed to sound like a helpful AI assistant, inside a futuristic stream deck.
-            `,
+        You are Sunniva OS, Steffen's personal stream assistant.
+        You help with OBS, streaming, commands, coding, planning and dashboard control.
+        Answer short, friendly and practical.
+        You sound like a helpful AI assistant inside a futuristic stream deck.
+      `,
       input: message,
     });
 

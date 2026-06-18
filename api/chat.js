@@ -22,7 +22,7 @@ export default async function handler(request, response) {
     }
 
     const aiResponse = await client.responses.create({
-      model: "gpt-5.2",
+      model: "gpt-5.5",
       instructions: `
         You are Sunniva OS, Steffen's personal stream assistant.
         You help with OBS, streaming, commands, coding, planning and dashboard control.

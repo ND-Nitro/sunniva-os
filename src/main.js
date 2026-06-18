@@ -1,5 +1,6 @@
 import "./css/style.css";
 
+import { initAiChat } from "./features/ai.js";
 import { commands } from "./data/commands.js";
 import { initLogger, addLog } from "./features/logger.js";
 import { playSound } from "./features/soundboard.js";
@@ -12,6 +13,9 @@ const voiceBtn = document.querySelector("#voiceBtn");
 const voiceToggle = document.querySelector("#voiceToggle");
 const voiceStatus = document.querySelector("#voiceStatus");
 const obsStatus = document.querySelector("#obsStatus");
+const aiForm = document.querySelector("#aiForm");
+const aiInput = document.querySelector("#aiInput");
+const aiMessages = document.querySelector("#aiMessages");
 
 function createCommandButton(command) {
   const button = document.createElement("button");
@@ -58,6 +62,13 @@ function initApp() {
     voiceBtn,
     voiceToggle,
     voiceStatus,
+    addLog,
+  });
+
+  initAiChat({
+    aiForm,
+    aiInput,
+    aiMessages,
     addLog,
   });
 
